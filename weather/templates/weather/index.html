@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get real-time weather updates for any city worldwide. Beautiful, modern weather dashboard.">
+    <title>Weather App — {{ city|default:"Live Weather" }}</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'weather/style.css' %}">
+</head>
+<body style="background-image: url('{{ background_url }}');">
+
+    <main class="container" role="main">
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Weather App</h1>
+            <p class="app-subtitle">Get real-time weather updates</p>
+        </header>
+
+        <!-- Search Form -->
+        <form method="POST" class="search-form" role="search" aria-label="Search for a city">
+            {% csrf_token %}
+            <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    type="text"
+                    id="city-search"
+                    name="city"
+                    placeholder="Enter City"
+                    autocomplete="off"
+                    aria-label="City name"
+                    required
+                >
+            </div>
+            <button type="submit" class="search-btn" aria-label="Get weather">
+                Get Weather
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- Weather Display -->
+        <section class="weather-display" aria-label="Weather information for {{ city }}">
+
+            <div class="weather-left">
+                <h2 class="weather-city">{{ city }}</h2>
+                <p class="weather-temp">{{ temp }}<span class="degree">°C</span></p>
+            </div>
+
+            <div class="weather-divider" aria-hidden="true"></div>
+
+            <div class="weather-right">
+                <img
+                    class="weather-icon"
+                    src="https://openweathermap.org/img/wn/{{ icon }}@2x.png"
+                    alt="{{ description }} weather icon"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                >
+                <p class="weather-description">{{ description }}</p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="weather-footer">
+            <p class="weather-date">
+                <svg class="date-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Updated: {{ day }}
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

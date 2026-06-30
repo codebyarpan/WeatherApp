@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+
+# Virtual environments
+env/
+venv/
+.venv/
+ENV/
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# Environment variables — NEVER commit this
+.env
+
+# Static files collected by collectstatic
+staticfiles/
+static_root/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
